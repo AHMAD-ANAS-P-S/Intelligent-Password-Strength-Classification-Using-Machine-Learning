@@ -1,0 +1,19 @@
+# Virtual environment (outside Source_Code/)
+venv/
+.venv/
+
+# Raw password dataset (never commit actual passwords to Git)
+data.csv
+
+# Regenerable large numeric feature export (56 MB; rebuild with python Source_Code/main.py)
+Source_Code/outputs/feature_dataset_anonymized.csv
+
+# Python caches & IDE files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

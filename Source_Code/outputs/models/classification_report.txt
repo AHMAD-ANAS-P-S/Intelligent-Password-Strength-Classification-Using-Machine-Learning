@@ -1,0 +1,66 @@
+Password Strength Classification (AI-ML-085) — Evaluation Report
+======================================================================
+Features (5): length, special, digit, uppercase, lowercase
+Split: Stratified 80/20 (train=535,711, test=133,928, random_state=42)
+CV: 3-fold StratifiedKFold on training set (shuffle=True, random_state=42)
+
+Model: RandomForest (OvR)
+----------------------------------------------------------------------
+  Test Accuracy      : 1.000000 (100.0000%)
+  Test Macro Prec    : 1.000000 (100.0000%)
+  Test Macro Recall  : 1.000000 (100.0000%)
+  Test Macro F1      : 1.000000 (100.0000%)
+  Test ROC-AUC (OvR) : 1.000000
+  Train Log Loss     : 0.000368
+  Test Log Loss      : 0.000383
+  Train Time         : 20.016s
+  3-Fold CV Accuracy : 1.000000 ± 0.000000
+  3-Fold CV Prec (M) : 1.000000 ± 0.000000
+  3-Fold CV Rec (M)  : 1.000000 ± 0.000000
+  3-Fold CV F1 (M)   : 1.000000 ± 0.000000
+  3-Fold CV AUC OvR  : 1.000000 ± 0.000000
+  3-Fold CV Log Loss : 0.000363 ± 0.000158
+
+  Per-Class Test Metrics:
+    Weak    | P=1.000000 | R=1.000000 | F1=1.000000 | AUC=1.000000 | support=17,940
+    Medium  | P=1.000000 | R=1.000000 | F1=1.000000 | AUC=1.000000 | support=99,360
+    Strong  | P=1.000000 | R=1.000000 | F1=1.000000 | AUC=1.000000 | support=16,628
+
+  Confusion Matrix (rows=actual, cols=predicted ['Weak', 'Medium', 'Strong']):
+    Weak   : [17940, 0, 0]
+    Medium : [0, 99360, 0]
+    Strong : [0, 0, 16628]
+
+Model: LogisticRegression (OvR)
+----------------------------------------------------------------------
+  Test Accuracy      : 0.997043 (99.7043%)
+  Test Macro Prec    : 0.992542 (99.2542%)
+  Test Macro Recall  : 0.998671 (99.8671%)
+  Test Macro F1      : 0.995583 (99.5583%)
+  Test ROC-AUC (OvR) : 0.998530
+  Train Log Loss     : 0.070644
+  Test Log Loss      : 0.068445
+  Train Time         : 2.075s
+  3-Fold CV Accuracy : 0.996517 ± 0.000402
+  3-Fold CV Prec (M) : 0.991253 ± 0.000949
+  3-Fold CV Rec (M)  : 0.998435 ± 0.000181
+  3-Fold CV F1 (M)   : 0.994809 ± 0.000575
+  3-Fold CV AUC OvR  : 0.998305 ± 0.000087
+  3-Fold CV Log Loss : 0.071575 ± 0.001246
+
+  Per-Class Test Metrics:
+    Weak    | P=0.985444 | R=1.000000 | F1=0.992668 | AUC=0.998371 | support=17,940
+    Medium  | P=1.000000 | R=0.996014 | F1=0.998003 | AUC=0.997730 | support=99,360
+    Strong  | P=0.992183 | R=1.000000 | F1=0.996076 | AUC=0.999490 | support=16,628
+
+  Confusion Matrix (rows=actual, cols=predicted ['Weak', 'Medium', 'Strong']):
+    Weak   : [17940, 0, 0]
+    Medium : [265, 98964, 131]
+    Strong : [0, 0, 16628]
+
+Why Scores Are Near 100% / 100%
+----------------------------------------------------------------------
+Near-100% / 100% scores occur because the dataset labels in data.csv are deterministically separated by password length (Weak: 1–7, Medium: 8–13, Strong: 14–220) with exact agreement across clean rows. Furthermore, special + digit + uppercase + lowercase equals length on nearly all rows (any small gap comes from uncased Unicode alphanumeric characters), so even a linear model (LogisticRegression) or shallow trees (RandomForest max_depth=8) recover the exact decision boundaries. This reflects the dataset's labeling rule rather than real-world cryptographic password strength.
+Length bounds per class: {'Weak': {'min': 1, 'max': 7, 'count': 89701}, 'Medium': {'min': 8, 'max': 13, 'count': 496801}, 'Strong': {'min': 14, 'max': 220, 'count': 83137}}
+Exact length-rule agreement: 100.0000%
+Char counts sum == length rate: 99.9988%
